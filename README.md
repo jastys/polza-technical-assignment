@@ -36,6 +36,8 @@ Get-Content schema.sql | docker compose exec -T postgres psql -U postgres -d pol
 
 `npm run import:json` читает все `page_*.json`, дедуплицирует ID в пределах запуска и делает upsert. `npm run import:review` валидирует CSV, нормализует только формат рейтинга с запятой, пропускает дубликаты и записывает непригодные строки в `import_rejects`. Повторный запуск безопасен.
 
+В критериях задания упомянуты email, но в исходных JSON/CSV-полях email отсутствует: в выгрузке есть сайт и телефон. Поэтому email не добавлялся искусственно и не выводится в схему.
+
 Подробности — в [ANOMALIES.md](ANOMALIES.md). Три требуемых аналитических SQL-запроса находятся в [queries.sql](queries.sql).
 
 ## Проверка

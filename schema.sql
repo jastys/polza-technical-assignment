@@ -20,7 +20,8 @@ CREATE TABLE IF NOT EXISTS import_rejects (
   row_number INTEGER NOT NULL,
   reason TEXT NOT NULL,
   payload JSONB NOT NULL,
-  rejected_at TIMESTAMPTZ NOT NULL DEFAULT now()
+  rejected_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  CONSTRAINT import_rejects_source_row_unique UNIQUE (source_file, row_number)
 );
 
 CREATE INDEX IF NOT EXISTS companies_city_idx ON companies (city);

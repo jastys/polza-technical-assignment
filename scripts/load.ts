@@ -27,7 +27,12 @@ export async function upsertCompany(pool: Pool, company: Company) {
 
 export async function rejectRow(pool: Pool, sourceFile: string, rowNumber: number, reason: string, payload: unknown) {
   await pool.query(
-    "INSERT INTO import_rejects (source_file, row_number, reason, payload) VALUES ($1, $2, $3, $4)",
+    `INSERT INTO import_rejects (source_file, row_number, reason, payload)
+     VALUES ($1, $2, $3, $4)
+     ON CONFLICT (source_file, row_number) DO UPDATE SET
+       reason = EXCLUDED.reason,
+       payload = EXCLUDED.payload,
+       rejected_at = now()`,
     [sourceFile, rowNumber, reason, JSON.stringify(payload)]
   );
 }

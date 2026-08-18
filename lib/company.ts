@@ -35,7 +35,10 @@ export function parseCompany(raw: RawCompany): { company?: Company; reason?: str
     rating = parsedRating;
   }
 
-  const reviews = Number(nullableText(raw.reviews_count));
+  const rawReviews = nullableText(raw.reviews_count);
+  if (rawReviews === null) return { reason: "missing required field: reviews_count" };
+
+  const reviews = Number(rawReviews);
   if (!Number.isInteger(reviews) || reviews < 0) {
     return { reason: `invalid reviews_count: ${raw.reviews_count}` };
   }

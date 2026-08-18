@@ -16,3 +16,7 @@ test("rejects a rating outside the expected range", () => {
 test("rejects a fractional reviews count", () => {
   assert.match(parseCompany({ ...valid, reviews_count: "45.5" }).reason ?? "", /invalid reviews_count/);
 });
+
+test("rejects a missing reviews count", () => {
+  assert.match(parseCompany({ ...valid, reviews_count: "" }).reason ?? "", /missing required field: reviews_count/);
+});
